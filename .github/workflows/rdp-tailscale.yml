@@ -51,7 +51,7 @@ jobs:
           if (Get-LocalUser -Name $env:RDP_USER -ErrorAction SilentlyContinue) {
             Set-LocalUser -Name $env:RDP_USER -Password $securePass -PasswordNeverExpires $true
           } else {
-            New-LocalUser -Name $env:RDP_USER -Password $securePass -PasswordNeverExpires -AccountNeverExpires
+            New-LocalUser -Name $env:RDP_USER -Password $securePass -PasswordNeverExpires:$true -AccountNeverExpires:$true
           }
 
           Add-LocalGroupMember -Group "Administrators" -Member $env:RDP_USER -ErrorAction SilentlyContinue
